@@ -9,6 +9,15 @@ from video_utils import (
     merge_seconds_union, redact_with_ffmpeg
 )
 
+import os
+try:
+    from huggingface_hub import login
+    tok = os.getenv("HF_TOKEN") or os.getenv("HUGGINGFACE_HUB_TOKEN")
+    if tok: login(tok)
+except Exception:
+    pass
+
+
 APP_TITLE = "Content Moderation Demo (Image & Video)"
 APP_DESC = """
 Minimal prototype: image/video analysis, model & category selection, and threshold control.

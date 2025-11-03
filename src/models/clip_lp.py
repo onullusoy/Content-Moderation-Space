@@ -10,6 +10,7 @@ class CLIPLinearProbe:
     def __init__(self, head_path):
         self.device = "cuda" if torch.cuda.is_available() else "cpu"
         self.torch_dtype = torch.float16 if self.device == "cuda" else torch.float32
+
         self.model, _, self.preprocess = open_clip.create_model_and_transforms(
             "ViT-L-14", pretrained="openai", device=self.device
         )
@@ -18,6 +19,7 @@ class CLIPLinearProbe:
         self.w = torch.from_numpy(npz["w"]).to(self.device).float()
         self.b = torch.from_numpy(npz["b"]).to(self.device).float()
 
+        self.use_amp = False
         if self.device == "cuda":
             torch.backends.cuda.matmul.allow_tf32 = True
             torch.backends.cudnn.benchmark = True

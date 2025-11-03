@@ -19,6 +19,7 @@ class SigLIPLinearProbe:
         self.w = torch.from_numpy(npz["w"]).to(self.device).float()
         self.b = torch.from_numpy(npz["b"]).to(self.device).float()
 
+        self.use_amp = False
         if self.device == "cuda":
             torch.backends.cuda.matmul.allow_tf32 = True
             torch.backends.cudnn.benchmark = True

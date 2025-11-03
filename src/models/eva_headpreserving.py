@@ -21,7 +21,6 @@ class EVAHeadPreserving:
                  tag_csv: str = "selected_tags.csv"):
         self.device = "cuda" if torch.cuda.is_available() else "cpu"
         self.torch_dtype = torch.float16 if self.device == "cuda" else torch.float32
-        self.use_amp = (self.device == "cuda")
 
         self.categories = list(categories)
         self.tag_csv = tag_csv
@@ -54,9 +53,11 @@ class EVAHeadPreserving:
         with torch.no_grad():
             self.custom_head.weight.copy_(w)
             self.custom_head.bias.copy_(b)
+            self.use_amp = True
 
         self.tag_names = load_tag_names(T, self.tag_csv)
 
+        self.use_amp = False
         if self.device == "cuda":
             torch.backends.cuda.matmul.allow_tf32 = True
             torch.backends.cudnn.allow_tf32 = True

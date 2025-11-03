@@ -9,3 +9,5 @@ gradio>=4.44.0
 opencv-python-headless
 ffmpeg-python
 timm
+sentencepiece
+

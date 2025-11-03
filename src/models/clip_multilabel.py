@@ -16,7 +16,7 @@ class CLIPMultiLabel:
         self.model.eval().requires_grad_(False)
 
         ckpt = torch.load(head_path, map_location=self.device, weights_only=True)
-        state = ckpt.get("model_state", ckpt)
+        state = ckpt.get("state_dict", ckpt)
 
         w = state["head.weight"].to(self.device).float()
         b = state["head.bias"].to(self.device).float()
@@ -24,6 +24,7 @@ class CLIPMultiLabel:
 
         self.w, self.b = w, b
 
+        self.use_amp = False
         if self.device == "cuda":
             torch.backends.cuda.matmul.allow_tf32 = True
             torch.backends.cudnn.benchmark = True
