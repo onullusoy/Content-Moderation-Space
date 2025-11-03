@@ -1,0 +1,11 @@
+torch
+open_clip_torch
+transformers
+huggingface_hub
+Pillow
+numpy
+pandas
+gradio>=4.44.0
+opencv-python-headless
+ffmpeg-python
+timm
