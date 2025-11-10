@@ -17,13 +17,19 @@ try:
 except Exception:
     pass
 
-
 APP_TITLE = "Content Moderation Demo (Image & Video)"
 APP_DESC = """
 Minimal prototype: image/video analysis, model & category selection, and threshold control.
 """
 
 MODEL_NAMES = list(REGISTRY.keys())
+
+IMG_EXAMPLES = [
+    # [model, image_path, categories, threshold]
+    ["clip-multilabel", "examples/gambling_alcohol.jpg", ALL_CATEGORIES, 0.50],
+    ["wdeva02-multilabel", "examples/smoke_alcohol.jpg", ALL_CATEGORIES, 0.50],
+    ["animetimm-multilabel", "examples/gambling_smoke_alcohol.jpg", ALL_CATEGORIES, 0.50],
+]
 
 # ---------- Shared ----------
 def on_model_change(model_name):
@@ -97,11 +103,6 @@ def analyze_video(model_name, video_file, selected_categories, threshold, sampli
 
         rows = []
         for seg_id, (a, b) in enumerate(union_runs, start=1):
-            for i in range(a, b + 1):
-                st = frame_stats.get(i)
-                if not st:
-                    continue
-
             cat_counts = {c: 0 for c in req}
             cat_maxp   = {c: 0.0 for c in req}
             for i in range(a, b + 1):
@@ -141,7 +142,6 @@ def analyze_video(model_name, video_file, selected_categories, threshold, sampli
 
         return df, out_video
 
-
 # ---------- UI ----------
 with gr.Blocks(title=APP_TITLE, css=".wrap-row { gap: 16px; }") as demo:
     gr.Markdown(f"# {APP_TITLE}")
@@ -165,6 +165,16 @@ with gr.Blocks(title=APP_TITLE, css=".wrap-row { gap: 16px; }") as demo:
             model_dd.change(on_model_change, inputs=model_dd, outputs=[categories, threshold])
             btn.click(analyze_image, inputs=[model_dd, inp_img, categories, threshold],
                       outputs=[verdict, scores_df, extra_tags])
+
+            gr.Examples(
+                label="Try an example (Image)",
+                examples=IMG_EXAMPLES,
+                inputs=[model_dd, inp_img, categories, threshold],
+                outputs=[verdict, scores_df, extra_tags],
+                fn=analyze_image,
+                run_on_click=True,
+                cache_examples=False,
+            )
 
         with gr.Tab("Video"):
             with gr.Row(elem_classes=["wrap-row"]):
