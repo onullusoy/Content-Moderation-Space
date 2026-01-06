@@ -29,6 +29,9 @@ IMG_EXAMPLES = [
     ["clip-multilabel", "examples/gambling_alcohol.jpg", ALL_CATEGORIES, 0.50],
     ["wdeva02-multilabel", "examples/smoke_alcohol.jpg", ALL_CATEGORIES, 0.50],
     ["animetimm-multilabel", "examples/gambling_smoke_alcohol.jpg", ALL_CATEGORIES, 0.50],
+]
+
+VID_EXAMPLES = [
     ["clip-multilabel", "examples/example_video.mp4", ALL_CATEGORIES, 0.50],
 ]
 
@@ -195,6 +198,15 @@ with gr.Blocks(title=APP_TITLE, css=".wrap-row { gap: 16px; }") as demo:
             v_model.change(on_model_change, inputs=v_model, outputs=[v_categories, v_threshold])
             v_btn.click(analyze_video, inputs=[v_model, v_input, v_categories, v_threshold, v_fps, v_redact],
                         outputs=[v_segments, v_out])
+            gr.Examples(
+                label="Try an example (Video)",
+                examples=VID_EXAMPLES,
+                inputs=[v_model, v_input, v_categories, v_threshold, v_fps, v_redact],
+                outputs=[v_segments, v_out],
+                fn=analyze_video,
+                run_on_click=False,
+                cache_examples=False,
+            )
 
 if __name__ == "__main__":
     demo.launch()
