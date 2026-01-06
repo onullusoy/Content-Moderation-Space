@@ -32,7 +32,7 @@ IMG_EXAMPLES = [
 ]
 
 VID_EXAMPLES = [
-    ["clip-multilabel", "examples/example_video.mp4", ALL_CATEGORIES, 0.50],
+    ["clip-multilabel", "examples/example_video.mp4", ALL_CATEGORIES, 0.60],
 ]
 
 # ---------- Shared ----------
