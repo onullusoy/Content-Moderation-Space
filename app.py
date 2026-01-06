@@ -29,6 +29,7 @@ IMG_EXAMPLES = [
     ["clip-multilabel", "examples/gambling_alcohol.jpg", ALL_CATEGORIES, 0.50],
     ["wdeva02-multilabel", "examples/smoke_alcohol.jpg", ALL_CATEGORIES, 0.50],
     ["animetimm-multilabel", "examples/gambling_smoke_alcohol.jpg", ALL_CATEGORIES, 0.50],
+    ["clip-multilabel", "examples/example_video.mp4", ALL_CATEGORIES, 0.50],
 ]
 
 # ---------- Shared ----------
