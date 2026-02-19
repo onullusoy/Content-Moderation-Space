@@ -1,10 +1,10 @@
 ---
 title: Content Moderation Demo
-emoji: 🛡️
+emoji: 👁
 colorFrom: green
 colorTo: indigo
 sdk: gradio
-sdk_version: 5.49.1
+sdk_version: 6.6.0
 app_file: app.py
 pinned: false
 ---
@@ -131,4 +131,3 @@ False positives/negatives are expected depending on model choice, threshold, and
 ### License / Usage
 The provided **weights** are for **research/non-commercial use** only.  
 Commercial use requires independent rights checks (models, data, third parties).
-
