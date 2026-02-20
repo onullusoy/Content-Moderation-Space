@@ -19,7 +19,7 @@ For videos, it can detect risky segments via frame sampling and optionally **rem
 **Live demo & resources**
 - 🤗 Space: https://huggingface.co/spaces/onullusoy/content_moderation_demo  
 - 🤗 Dataset: https://huggingface.co/datasets/onullusoy/harmful-contents  
-- GitHub mirror (same codebase): https://github.com/onuruls/content_moderation_demo
+- GitHub mirror (same codebase): https://github.com/onullusoy/content_moderation_demo
 - Thesis repo (train/eval/results): `content_moderation_thesis` *(coming soon)*
 
 ---
